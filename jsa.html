@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety assessment of a concrete plant · Badr Al-Ahmadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band" style="padding-block:16px;border-bottom:1px solid var(--line);display:block"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <nav class="nav"><a href="index.html">Badr Al-Ahmadi</a><a href="#contact">Contact</a></nav></div></header>
+<section class="band dh"><div class="wrap">
+  <div class="tag" style="font-size:14px;color:var(--mute);font-weight:600">Industrial Safety Engineering (IE441) · team · 2026</div>
+  <h1 style="font-size:clamp(30px,4.6vw,46px);font-weight:800;margin-top:6px">Safety assessment of a concrete plant</h1>
+  <div class="chips"><i>Risk matrix</i><i>JSA</i><i>FMEA</i></div>
+  <div class="res"><b>RPN 315</b><span>top failure mode: hydraulic boom leak</span></div>
+  <dl class="sum"><dt>Problem</dt><dd>The hazards at a concrete plant had never been identified or ranked.</dd><dt>How we did it</dt><dd>We rated every hazard by probability and severity in a risk matrix, broke cleaning a concrete mixer down step by step in a JSA with controls for each hazard, and ranked the pump truck's failure modes in an FMEA by risk priority number.</dd></dl>
+</div></section>
+<section class="band proj"><div class="wrap card"><div class="body" style="border:0;padding:0">
+        <h4 class="sec" style="margin-top:16px">1. Risk assessment matrix</h4>
+        <p style="font-size:15px">Each hazard was rated by probability and severity. On the plant's scale, a lower number is a higher risk: 1–5 high (act now), 6–9 serious, 10–17 medium, 18–20 low.</p>
+        <div class="scroll"><table><thead><tr><th>Hazard</th><th>What can happen</th><th class="n">Risk level</th></tr></thead><tbody>
+          <tr><td>No barriers at the truck weighing scale</td><td>A vehicle falls</td><td class="n">4 · high</td></tr>
+          <tr><td>Struck by moving trucks</td><td>Serious injury to the 6 workers and supervisor nearby</td><td class="n">5 · high</td></tr>
+          <tr><td>Chemical exposure</td><td>Skin and eye irritation, chemical burns</td><td class="n">6 · serious</td></tr>
+          <tr><td>Caught in the conveyor belt</td><td>Crush injuries or amputation</td><td class="n">8 · serious</td></tr>
+          <tr><td>Fire</td><td>Burns and property damage</td><td class="n">8 · serious</td></tr>
+          <tr><td>Communication failures</td><td>Unsafe actions from wrong instructions</td><td class="n">10 · medium</td></tr>
+          <tr><td>Overpressure in pipes</td><td>Pipe burst, burns</td><td class="n">12 · medium</td></tr></tbody></table></div>
+        <h4 class="sec">2. Job safety analysis: cleaning a concrete mixer (my part)</h4>
+        <div class="scroll"><table><thead><tr><th>Step</th><th>Hazards</th><th>Controls</th></tr></thead><tbody>
+          <tr><td>1. Climb stairs with equipment</td><td>Fall from height; slip or trip; tools dropped on people below</td><td>Clean, dry stairs; handrails; tools in a secured bag; safety shoes and helmet</td></tr>
+          <tr><td>2. Open the mixer and enter</td><td>Caught in moving parts; confined space; wet surface</td><td>Full lockout/tagout; confirm it's stopped and isolated; ventilation; safe access</td></tr>
+          <tr><td>3. Clean blades with a power drill</td><td>Moving parts; flying particles; noise; electric shock</td><td>Isolate the equipment; full PPE; inspected tools</td></tr>
+          <tr><td>4. Exit with equipment</td><td>Slip and fall; striking the structure; dropping tools</td><td>Careful exit; housekeeping; secure tools first</td></tr></tbody></table></div>
+        <h4 class="sec">3. FMEA: concrete pump truck</h4>
+        <div class="f">Risk priority number (RPN) = severity × occurrence × detection</div>
+        <div class="scroll"><table><thead><tr><th>Component</th><th>Failure</th><th class="n">RPN</th></tr></thead><tbody>
+          <tr><td>Hydraulic boom</td><td>Oil leak: loss of control or falling boom</td><td class="n">315</td></tr>
+          <tr><td>Boom</td><td>Overload: structural damage or collapse</td><td class="n">300</td></tr>
+          <tr><td>Stabilizers</td><td>Wrong deployment: truck loses balance</td><td class="n">270</td></tr>
+          <tr><td>Pipeline</td><td>High pressure: concrete bursts out</td><td class="n">252</td></tr></tbody></table></div>
+        <p class="take"><b>Takeaway:</b> barriers at the weighing scale, strict truck rules and pressure relief valves come first; then preventive maintenance of hydraulics and conveyors, and training on chemicals and lockout/tagout. Going step by step in the JSA found hazards a walk-through misses, like tools dropped on people below the stairs.</p>
+      </div></div></section>
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <div><h3>Email</h3><a href="mailto:Badralahmdi0@gmail.com">Badralahmdi0@gmail.com</a></div>
+    <div><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/badr-alahmadi-bb7219400/" target="_blank" rel="noopener">badr-alahmadi</a></div>
+    <div><h3>CV</h3><a href="Badr_Al-Ahmadi_CV.pdf" download>Download PDF</a></div>
+    <div><h3>Location</h3>Jeddah, Saudi Arabia</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badr Al-Ahmadi · Industrial Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band intro"><div class="wrap">
+  <nav class="nav"><a href="#featured">Featured</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="Badr_Al-Ahmadi_CV.pdf" download>CV</a></nav>
+  <h1>Badr Al-Ahmadi</h1>
+  <div class="meta">Industrial Engineering · King Abdulaziz University · graduating Jan 2027 · Jeddah</div>
+  <div class="hl">
+    <a class="hlc" href="Badr_Al-Ahmadi_CV.pdf" download><b>4.5 / 5</b><span>GPA, King Abdulaziz University</span></a>
+    <a class="hlc" href="saso.html"><b>QA/QC</b><span>Co-op trainee, inspection and testing company (current)</span></a>
+    <a class="hlc" href="senior.html"><b>Senior project</b><span>Recycling: paper from date palm residues</span></a>
+  </div>
+  <div class="ibtns"><a class="pri" href="Badr_Al-Ahmadi_CV.pdf" download>Download CV</a><a href="https://www.linkedin.com/in/badr-alahmadi-bb7219400/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:Badralahmdi0@gmail.com">Email</a></div>
+</div></header>
+<section class="band" id="featured"><div class="wrap">
+  <div class="ph"><div><div class="tag">The two biggest projects</div><h2>Featured work</h2></div></div>
+  <div class="tiles">
+    <a class="pc fc" href="saso.html"><span class="tag">Co-op project · Time study</span><span class="big2">−63%</span><h3>SASO registration time per amusement ride</h3>
+      <p><b>Problem:</b> Registering each inspected amusement ride with SASO took 136 s of hand work, and more than half of it was preparing the files.</p>
+      <p><b>How I did it:</b> Timed every step from screen recordings, found that preparing the files was the slowest part, then built a tool that prepares the files and the form data. Confirmed the result with a t-test.</p>
+      <span class="res"><b>136 s → 50 s</b><span>per ride · includes a live tool you can try</span></span><span class="go">Read the case study →</span></a>
+    <a class="pc fc" href="senior.html"><span class="tag">Senior project (IE499) · Recycling</span><span class="big2">−50%</span><h3>Recycling date palm residues into paper</h3>
+      <p><b>Problem:</b> Palm fronds in Saudi Arabia are mostly burned or thrown away, and our lab process for turning them into paper needed two pressure cookers and three hours of cooking.</p>
+      <p><b>How we did it:</b> Mapped 13 barriers with ISM and DEMATEL to find the root causes, then tested a single-batch method against the original.</p>
+      <span class="res"><b>3 h → 1.5 h</b><span>cooking time · one cooker instead of two · 28.6% less water</span></span><span class="go">Read the case study →</span></a>
+  </div></div></section>
+<section class="band proj" id="projects"><div class="wrap">
+  <div class="ph"><div><div class="tag">Course projects · click a card for the full details</div><h2>More projects</h2></div></div>
+  <div class="pgrid">
+    <a class="pc" href="cafe.html"><span class="tag">Project Management (IE415) · team · 2026</span><h3>Planning a new campus cafe</h3><span class="chips"><i>MS Project</i><i>WBS</i><i>Critical path</i><i>Resource leveling</i><i>Crashing</i></span>
+      <p><b>Problem:</b> A new campus cafe had to be planned from the first stakeholder meeting to the grand opening, on time and within budget.</p><p><b>How we did it:</b> In MS Project we built a work breakdown structure (6 phases, 23 tasks, 3 milestones), linked the tasks finish-to-start to get the Gantt chart and the critical path, assigned resources with hourly rates and levelled the over-allocations. Then we crashed the schedule by adding resources to critical construction tasks so they could run in parallel.</p><span class="res"><b>56 → 52 days</b><span>for +640 (0.37% of the budget)</span></span><span class="go">View project →</span></a><a class="pc" href="or.html"><span class="tag">Operations Research (IE411) · team · 2025</span><h3>Gasoline blending for maximum profit</h3><span class="chips"><i>Non-linear programming</i><i>LINGO</i></span>
+      <p><b>Problem:</b> A refinery blends two Alaska crudes, Texas and California crude, lead and biofuel into four gasoline grades, each with its own price, demand, octane and sulphur limits.</p><p><b>How we did it:</b> We defined 24 decision variables (gallons of each input in each grade), wrote octane and sulphur as weighted averages of the blend, added the supply, pipeline and environmental limits, and solved the non-linear model in LINGO to get the most profit per day.</p><span class="res"><b>$4,457 / day</b><span>maximum profit</span></span><span class="go">View project →</span></a><a class="pc" href="sim.html"><span class="tag">Industrial Systems Simulation (IE422) · team · 2025</span><h3>Cutting the lunch queue at the university restaurant</h3><span class="chips"><i>Simio</i><i>Distribution fitting</i><i>Time study</i></span>
+      <p><b>Problem:</b> At lunchtime the KAU main restaurant gets crowded and customers wait a long time for their food.</p><p><b>How we did it:</b> We timed 70 customers at every station, fitted a probability distribution to each with Arena's Input Analyzer, and built the restaurant in Simio. Then we added a pre-ordering app to the model, where pre-ordering customers skip the cashier, and compared the two.</p><span class="res"><b>6.6 → 4.0 min</b><span>time in the system, −40%</span></span><span class="go">View project →</span></a><a class="pc" href="quality.html"><span class="tag">Industrial Quality Control (IE431) · team · 2025</span><h3>SPC for interlocking block weight</h3><span class="chips"><i>DMAIC</i><i>X̄–R and X̄–S charts</i><i>ANOVA</i><i>Gage R&amp;R</i></span>
+      <p><b>Problem:</b> Concrete interlocking blocks came out heavier or lighter than the target weight.</p><p><b>How we did it:</b> Following DMAIC, we measured 30 subgroups of 5 blocks, plotted X̄–R and X̄–S control charts, ran ANOVA and Bartlett's test, used Why–Why and fishbone diagrams to find the causes, and checked the scale itself with Gage R&amp;R. Out-of-control subgroups were removed to set revised limits.</p><span class="res"><b>17.3%</b><span>P/T ratio: the scale was acceptable for this study</span></span><span class="go">View project →</span></a><a class="pc" href="ergo.html"><span class="tag">Human Factors Engineering (IE342) · team · 2025</span><h3>Ergonomic risk of lifting and pushing</h3><span class="chips"><i>NIOSH lifting equation</i><i>MAC</i><i>RAPP</i></span>
+      <p><b>Problem:</b> Lifting 10–20 kg gas cylinders from the floor and pushing a 70 kg patient in a wheelchair put workers at high risk of back injury.</p><p><b>How we did it:</b> We scored the lift with the NIOSH lifting equation and the MAC tool, and the push with RAPP. Then we redesigned the workplace (a waist-height table, handles, a closer reach, no twisting, a better wheelchair handle and wheels) and scored both tasks again.</p><span class="res"><b>LI 1.66 → 0.92</b><span>unsafe lift made safe</span></span><span class="go">View project →</span></a><a class="pc" href="jsa.html"><span class="tag">Industrial Safety Engineering (IE441) · team · 2026</span><h3>Safety assessment of a concrete plant</h3><span class="chips"><i>Risk matrix</i><i>JSA</i><i>FMEA</i></span>
+      <p><b>Problem:</b> The hazards at a concrete plant had never been identified or ranked.</p><p><b>How we did it:</b> We rated every hazard by probability and severity in a risk matrix, broke cleaning a concrete mixer down step by step in a JSA with controls for each hazard, and ranked the pump truck's failure modes in an FMEA by risk priority number.</p><span class="res"><b>RPN 315</b><span>top failure mode: hydraulic boom leak</span></span><span class="go">View project →</span></a><a class="pc" href="location.html"><span class="tag">Supply Chain Management (IE457) · team · 2025</span><h3>Location for a new factory</h3><span class="chips"><i>Gravity location model</i><i>Excel Solver</i></span>
+      <p><b>Problem:</b> A glass-bottle maker supplying the whole country from Riyadh needed a second factory to serve the Western region.</p><p><b>How we did it:</b> We used the gravity location model with the two supply sources and the two markets, iterated the location by hand, then set up Excel Solver to find the location with the lowest total transport cost.</p><span class="res"><b>(400, 600)</b><span>lowest total cost: 460,954</span></span><span class="go">View project →</span></a>
+  </div></div></section>
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <div><h3>Email</h3><a href="mailto:Badralahmdi0@gmail.com">Badralahmdi0@gmail.com</a></div>
+    <div><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/badr-alahmadi-bb7219400/" target="_blank" rel="noopener">badr-alahmadi</a></div>
+    <div><h3>CV</h3><a href="Badr_Al-Ahmadi_CV.pdf" download>Download PDF</a></div>
+    <div><h3>Location</h3>Jeddah, Saudi Arabia</div>
+  </div>
+</footer>
+</body>
+</html>

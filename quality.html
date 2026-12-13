@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPC for interlocking block weight · Badr Al-Ahmadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band" style="padding-block:16px;border-bottom:1px solid var(--line);display:block"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <nav class="nav"><a href="index.html">Badr Al-Ahmadi</a><a href="#contact">Contact</a></nav></div></header>
+<section class="band dh"><div class="wrap">
+  <div class="tag" style="font-size:14px;color:var(--mute);font-weight:600">Industrial Quality Control (IE431) · team · 2025</div>
+  <h1 style="font-size:clamp(30px,4.6vw,46px);font-weight:800;margin-top:6px">SPC for interlocking block weight</h1>
+  <div class="chips"><i>DMAIC</i><i>X̄–R and X̄–S charts</i><i>ANOVA</i><i>Gage R&amp;R</i></div>
+  <div class="res"><b>17.3%</b><span>P/T ratio: the scale was acceptable for this study</span></div>
+  <dl class="sum"><dt>Problem</dt><dd>Concrete interlocking blocks came out heavier or lighter than the target weight.</dd><dt>How we did it</dt><dd>Following DMAIC, we measured 30 subgroups of 5 blocks, plotted X̄–R and X̄–S control charts, ran ANOVA and Bartlett's test, used Why–Why and fishbone diagrams to find the causes, and checked the scale itself with Gage R&amp;R. Out-of-control subgroups were removed to set revised limits.</dd></dl>
+</div></section>
+<section class="band proj"><div class="wrap card"><div class="body" style="border:0;padding:0">
+        <div class="cols">
+          <div><h4>Problem</h4><p>Block weight varied from the target because of density, compaction and how the material was spread in the mould.</p></div>
+          <div><h4>Method (DMAIC)</h4><ul><li>Measure: 30 subgroups of 5 blocks from normal production; mean, range and standard deviation for each.</li><li>Analyze: X̄–R and X̄–S control charts, ANOVA and Bartlett's test, Why–Why and fishbone.</li><li>Gage R&amp;R to check the scale itself.</li><li>Control: removed out-of-control subgroups and set revised limits.</li></ul></div>
+          <div><h4>How the charts work</h4>
+            <div class="f">Centre line = the average of the subgroup averages</div>
+            <div class="f">Limits = centre line ± a chart constant × the average range (or standard deviation)</div>
+            <div class="f">P/T ratio = measurement error ÷ tolerance width</div></div>
+        </div>
+        <div class="scroll"><table><thead><tr><th>Revised chart</th><th class="n">Lower limit</th><th class="n">Centre</th><th class="n">Upper limit</th></tr></thead><tbody>
+          <tr><td>X̄ (average weight)</td><td class="n">4.472</td><td class="n">4.504</td><td class="n">4.536</td></tr>
+          <tr><td>S (standard deviation)</td><td class="n">0</td><td class="n">0.022</td><td class="n">0.047</td></tr>
+          <tr><td>R (range)</td><td class="n">0</td><td class="n">0.055</td><td class="n">0.117</td></tr></tbody></table></div>
+        <p class="take"><b>Takeaway:</b> the process was not fully in statistical control. The causes were irregular machine calibration, changing material moisture and non-standard operating steps. We recommended routine calibration, tighter moisture control, standard compaction settings, in-line weight checks and real-time SPC charts.</p>
+      </div></div></section>
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <div><h3>Email</h3><a href="mailto:Badralahmdi0@gmail.com">Badralahmdi0@gmail.com</a></div>
+    <div><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/badr-alahmadi-bb7219400/" target="_blank" rel="noopener">badr-alahmadi</a></div>
+    <div><h3>CV</h3><a href="Badr_Al-Ahmadi_CV.pdf" download>Download PDF</a></div>
+    <div><h3>Location</h3>Jeddah, Saudi Arabia</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

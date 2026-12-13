@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutting the lunch queue at the university restaurant · Badr Al-Ahmadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band" style="padding-block:16px;border-bottom:1px solid var(--line);display:block"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <nav class="nav"><a href="index.html">Badr Al-Ahmadi</a><a href="#contact">Contact</a></nav></div></header>
+<section class="band dh"><div class="wrap">
+  <div class="tag" style="font-size:14px;color:var(--mute);font-weight:600">Industrial Systems Simulation (IE422) · team · 2025</div>
+  <h1 style="font-size:clamp(30px,4.6vw,46px);font-weight:800;margin-top:6px">Cutting the lunch queue at the university restaurant</h1>
+  <div class="chips"><i>Simio</i><i>Distribution fitting</i><i>Time study</i></div>
+  <div class="res"><b>6.6 → 4.0 min</b><span>time in the system, −40%</span></div>
+  <dl class="sum"><dt>Problem</dt><dd>At lunchtime the KAU main restaurant gets crowded and customers wait a long time for their food.</dd><dt>How we did it</dt><dd>We timed 70 customers at every station, fitted a probability distribution to each with Arena's Input Analyzer, and built the restaurant in Simio. Then we added a pre-ordering app to the model, where pre-ordering customers skip the cashier, and compared the two.</dd></dl>
+</div></section>
+<section class="band proj"><div class="wrap card"><div class="body" style="border:0;padding:0">
+        <div class="cols">
+          <div><h4>Problem</h4><p>At lunchtime the restaurant gets crowded and students and staff wait a long time before getting their food. One cashier serves everyone, followed by two food lines, two beverage stations, two cutlery stations and the dining area.</p></div>
+          <div><h4>Data</h4><ul><li>Timed 70 customers by hand during the peak hour: arrival times and the time at every station.</li><li>Fitted a distribution to each one with Arena's Input Analyzer: Beta for arrivals and most stations, Triangular for food serving, Weibull for the dining area.</li></ul></div>
+          <div><h4>Model</h4><ul><li>Built the current restaurant in Simio from the fitted data, leaving out minor factors like small machine failures.</li><li>Then added a mobile pre-ordering app: pre-ordering customers skip the cashier and go straight to food, beverages and cutlery.</li></ul></div>
+        </div>
+        <h4 class="sec" style="margin-top:18px">Current vs with pre-ordering</h4>
+        <div class="scroll"><table><thead><tr><th>Measure</th><th class="n">Current</th><th class="n">With app</th></tr></thead><tbody>
+          <tr><td>Average time in the system</td><td class="n">6.63 min</td><td class="n">3.99 min</td></tr>
+          <tr><td>Average customers in the system</td><td class="n">11.26</td><td class="n">7.55</td></tr>
+          <tr><td>Customers served</td><td class="n">94</td><td class="n">109</td></tr>
+        </tbody></table></div>
+        <p class="take"><b>Takeaway:</b> letting pre-ordering customers skip the cashier cut the time per customer by 40% and served 16% more customers, and the simulation showed this before anything was spent on an app.</p>
+      </div></div></section>
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <div><h3>Email</h3><a href="mailto:Badralahmdi0@gmail.com">Badralahmdi0@gmail.com</a></div>
+    <div><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/badr-alahmadi-bb7219400/" target="_blank" rel="noopener">badr-alahmadi</a></div>
+    <div><h3>CV</h3><a href="Badr_Al-Ahmadi_CV.pdf" download>Download PDF</a></div>
+    <div><h3>Location</h3>Jeddah, Saudi Arabia</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

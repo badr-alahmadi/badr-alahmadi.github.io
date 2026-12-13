@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gasoline blending for maximum profit · Badr Al-Ahmadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band" style="padding-block:16px;border-bottom:1px solid var(--line);display:block"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <nav class="nav"><a href="index.html">Badr Al-Ahmadi</a><a href="#contact">Contact</a></nav></div></header>
+<section class="band dh"><div class="wrap">
+  <div class="tag" style="font-size:14px;color:var(--mute);font-weight:600">Operations Research (IE411) · team · 2025</div>
+  <h1 style="font-size:clamp(30px,4.6vw,46px);font-weight:800;margin-top:6px">Gasoline blending for maximum profit</h1>
+  <div class="chips"><i>Non-linear programming</i><i>LINGO</i></div>
+  <div class="res"><b>$4,457 / day</b><span>maximum profit</span></div>
+  <dl class="sum"><dt>Problem</dt><dd>A refinery blends two Alaska crudes, Texas and California crude, lead and biofuel into four gasoline grades, each with its own price, demand, octane and sulphur limits.</dd><dt>How we did it</dt><dd>We defined 24 decision variables (gallons of each input in each grade), wrote octane and sulphur as weighted averages of the blend, added the supply, pipeline and environmental limits, and solved the non-linear model in LINGO to get the most profit per day.</dd></dl>
+</div></section>
+<section class="band proj"><div class="wrap card"><div class="body" style="border:0;padding:0">
+        <div class="cols">
+          <div><h4>Problem</h4><p>A refinery (Oilco case) blends six inputs: two Alaska crudes, Texas crude, California crude, lead and biofuel, into Regular, Unleaded, Premium and Super Premium gasoline. Each grade has its own price, minimum demand, minimum octane and maximum sulphur.</p></div>
+          <div><h4>Method</h4><ul><li>Decision variables: gallons of each input in each grade (24 variables).</li><li>Each grade's amount is the sum of the inputs blended into it.</li><li>Octane and sulphur are weighted averages of the blend, which makes the quality constraints ratios, so the model is non-linear.</li><li>Solved in LINGO.</li></ul></div>
+          <div><h4>Model in words</h4>
+            <div class="f">Maximize: sales of each grade × its price − inputs used × their cost</div>
+            <div class="f">Each grade: average octane ≥ its minimum, average sulphur ≤ its maximum, amount ≥ its demand</div>
+            <div class="f">Each input: used ≤ available per day</div>
+            <div class="f">Alaska 1 + Alaska 2 ≤ 10,000 gal/day (pipeline)</div>
+            <div class="f">Average sulphur of everything produced ≤ 2.5%, and no lead in Unleaded</div></div>
+        </div>
+        <div class="cols2">
+          <div><h4 class="sec">Optimal blend (gallons per day)</h4><div class="scroll"><table><thead><tr><th>Grade</th><th class="n">Produced</th><th>Made from</th></tr></thead><tbody>
+            <tr><td>Regular</td><td class="n">10,000</td><td>Texas, Alaska 1, Alaska 2, a little lead</td></tr>
+            <tr><td>Unleaded</td><td class="n">12,000</td><td>California, Texas, biofuel</td></tr>
+            <tr><td>Premium</td><td class="n">5,000</td><td>California, Texas, biofuel, a little lead</td></tr>
+            <tr><td>Super Premium</td><td class="n">5,084</td><td>Alaska 2, a little lead</td></tr>
+          </tbody></table></div></div>
+          <div><h4 class="sec">What limits the profit</h4><ul><li>Texas crude, California crude and biofuel are fully used.</li><li>The Alaska pipeline is at its 10,000-gallon limit.</li><li>Every grade sits exactly at its minimum octane, and the overall sulphur sits exactly at 2.5%.</li><li>Regular, Unleaded and Premium are made only up to demand; the extra goes to Super Premium, the highest price.</li></ul></div>
+        </div>
+        <p class="take"><b>Takeaway:</b> the binding constraints show where money is. Biofuel has the highest shadow price of the inputs (about $0.72 per extra gallon), so more biofuel supply would raise profit more than more crude.</p>
+      </div></div></section>
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <div><h3>Email</h3><a href="mailto:Badralahmdi0@gmail.com">Badralahmdi0@gmail.com</a></div>
+    <div><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/badr-alahmadi-bb7219400/" target="_blank" rel="noopener">badr-alahmadi</a></div>
+    <div><h3>CV</h3><a href="Badr_Al-Ahmadi_CV.pdf" download>Download PDF</a></div>
+    <div><h3>Location</h3>Jeddah, Saudi Arabia</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

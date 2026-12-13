@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location for a new factory · Badr Al-Ahmadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band" style="padding-block:16px;border-bottom:1px solid var(--line);display:block"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <nav class="nav"><a href="index.html">Badr Al-Ahmadi</a><a href="#contact">Contact</a></nav></div></header>
+<section class="band dh"><div class="wrap">
+  <div class="tag" style="font-size:14px;color:var(--mute);font-weight:600">Supply Chain Management (IE457) · team · 2025</div>
+  <h1 style="font-size:clamp(30px,4.6vw,46px);font-weight:800;margin-top:6px">Location for a new factory</h1>
+  <div class="chips"><i>Gravity location model</i><i>Excel Solver</i></div>
+  <div class="res"><b>(400, 600)</b><span>lowest total cost: 460,954</span></div>
+  <dl class="sum"><dt>Problem</dt><dd>A glass-bottle maker supplying the whole country from Riyadh needed a second factory to serve the Western region.</dd><dt>How we did it</dt><dd>We used the gravity location model with the two supply sources and the two markets, iterated the location by hand, then set up Excel Solver to find the location with the lowest total transport cost.</dd></dl>
+</div></section>
+<section class="band proj"><div class="wrap card"><div class="body" style="border:0;padding:0">
+        <div class="cols">
+          <div><h4>Problem</h4><p>A glass-bottle maker supplied the whole country from one factory in Riyadh. Demand grew, and the company decided to add a factory for the Western region.</p></div>
+          <div><h4>Method</h4><ul><li>Two supply sources and two markets, each with a cost rate F, a quantity D and coordinates (x, y).</li><li>Solved by hand first, iterating from (0, 0), which reached (318, 438).</li><li>Then set up Excel Solver to minimize total cost directly.</li></ul></div>
+          <div><h4>Formulas</h4>
+            <div class="f">Total cost = sum of (quantity × cost rate × distance) over all sources and markets</div>
+            <div class="f">Distance = straight line from the new factory to each point</div>
+            <div class="f">New x and y = weighted average of the points, repeated until the location stops moving</div></div>
+        </div>
+        <div class="scroll"><table><thead><tr><th></th><th class="n">F</th><th class="n">D</th><th class="n">x</th><th class="n">y</th></tr></thead><tbody>
+          <tr><td>Source S1</td><td class="n">0.90</td><td class="n">500</td><td class="n">200</td><td class="n">200</td></tr>
+          <tr><td>Source S2</td><td class="n">0.95</td><td class="n">300</td><td class="n">400</td><td class="n">600</td></tr>
+          <tr><td>Market M1</td><td class="n">2</td><td class="n">225</td><td class="n">400</td><td class="n">800</td></tr>
+          <tr><td>Market M2</td><td class="n">2</td><td class="n">150</td><td class="n">800</td><td class="n">1000</td></tr></tbody></table></div>
+        <p class="take"><b>Takeaway:</b> the hand iterations were still moving toward the answer; Solver reached the minimum at (400, 600) with a total cost of 460,954.</p>
+      </div></div></section>
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <div><h3>Email</h3><a href="mailto:Badralahmdi0@gmail.com">Badralahmdi0@gmail.com</a></div>
+    <div><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/badr-alahmadi-bb7219400/" target="_blank" rel="noopener">badr-alahmadi</a></div>
+    <div><h3>CV</h3><a href="Badr_Al-Ahmadi_CV.pdf" download>Download PDF</a></div>
+    <div><h3>Location</h3>Jeddah, Saudi Arabia</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SASO registration time study · Badr Al-Ahmadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band" style="padding-block:16px;border-bottom:1px solid var(--line);display:block"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <nav class="nav"><a href="index.html">Badr Al-Ahmadi</a><a href="#contact">Contact</a></nav></div></header>
+<section class="band" id="ts-top">
+  <div class="wrap hero">
+    <div>
+      <div class="tag" style="font-size:13px;font-weight:700;color:var(--mute)">CO-OP PROJECT · TIME STUDY</div>
+      <h2 style="margin-top:6px">SASO registration: 63% less time per ride</h2>
+      <dl class="sum"><dt>Problem</dt><dd>Registering each inspected amusement ride with SASO took 136 s of hand work, and more than half of it was preparing the files.</dd>
+      <dt>What I did</dt><dd>Timed every step from screen recordings, then built a tool that prepares the files and the form data.</dd>
+      <dt>Result</dt><dd>50 s per ride (−63%), confirmed with a t-test. A typical visit of 7 rides went from about 16 minutes of work to 6.</dd></dl>
+      
+    </div>
+    <div>
+      <div class="rows" id="ts"></div>
+      <div class="key"><span><b style="background:light-dark(#b8c0c8,#4a525c)"></b>Original method</span><span><b style="background:var(--ink)"></b>Improved method</span></div>
+    </div>
+  </div>
+</section>
+<section class="band proj" id="saso">
+  <div class="wrap">
+    <div class="ph"><div><div class="tag">Co-op · QA/QC department · Jul 2026 – Jan 2027</div><h2>SASO registration: time study and a batch preparation tool</h2></div>
+      <a class="btn" href="demo.html">Open the tool full screen</a></div>
+
+    <h3>What SASO registration is</h3>
+    <p style="margin-top:8px">SASO is the Saudi Standards, Metrology and Quality Organization. In Saudi Arabia, every amusement ride (a train, a carousel, an arcade game, a bounce castle) has to be inspected by an accredited inspection company, and every inspected ride has to be registered with SASO. That registration was my job.</p>
+    <div class="flow2">
+      <div class="fs"><b>1. Visit</b>A client books an inspection. An inspector goes to the site and inspects every ride there.<br><em>One visit = one batch</em></div>
+      <div class="fs"><b>2. Files</b>For each ride, the inspector sends me two PDFs: the <b>inspection certificate</b> and the <b>checklist</b>, which has the ride's photos inside it.</div>
+      <div class="fs me"><b>3. SASO form</b>For each ride, I fill in SASO's online form (2 pages) from those files and attach the certificate, checklist and photos.</div>
+      <div class="fs"><b>4. SASO certificate</b>SASO issues its own certificate for each ride.</div>
+      <div class="fs"><b>5. Client</b>I download SASO's certificates, rename them and email them to the client.</div>
+    </div>
+    <p class="note" style="margin-top:10px">How big is a batch? On average, a visit has about <b>7 machines</b>, and every one of them goes through the SASO form.</p>
+
+    <div class="sub">
+      <h3 style="margin-top:26px">The files: prepared by hand, one by one</h3>
+    <p style="margin-top:8px">Every inspector names files their own way. The same visit can arrive with names like these:</p>
+    <div class="f" style="margin-top:8px">01- Carousel_Inspection_Certificate..pdf<br>Arcade_Basketball_Checklist_Certificate...pdf<br>02 carousel checklist.pdf</div>
+    <p style="margin-top:8px">None of these can be attached to the SASO form as they are, because SASO doesn't accept special characters in file names, such as underscores, dashes or extra dots. The names also have to make sense to the client, who wants to know which file belongs to which ride. So before the form could even start, every file for every machine was opened and renamed by hand.</p>
+    <p style="margin-top:8px">Even after renaming by hand, names were short, like "01" and "01 checklist". In a big visit it was easy to mix up a certificate with a checklist, or ride 1 with ride 2. The tool started as a renamer for this: every file of a ride gets the same number and a clear label (01 Inspection Certificate, 01 Checklist, and later 01 [certificate number] SASO), so our engineers and the client can follow each ride from inspection to SASO. Then it grew into the full tool shown further down.</p>
+    <p style="margin-top:8px">The photos were the biggest part. SASO needs the machine and name plate photos as separate files, but the inspectors send them inside the checklist. Every photo had to be cut out one by one and named to its machine (01 Photo 1, 01 Photo 2, 01 Photo 3) so photos of different machines don't get mixed up. That is why preparing the files took longer than the SASO form itself.</p>
+
+    <h3>The SASO form: two pages for every machine</h3>
+      <p>This is what has to be filled in for each machine. Fields in red <b>cannot be changed after submitting</b>: one wrong digit means cancelling the registration and doing it again. Some fields also have character limits, so long text has to be shortened.</p>
+      <div class="form" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="pg"><h4>Page 1 · Product and client <span style="font-weight:500;opacity:.8">(step 1)</span></h4><div class="fl">
+          <div class="fld lock">Inspection date <small>locked</small></div>
+          <div class="fld lock">Certificate expiry date <small>locked</small></div>
+          <div class="fld">Technical regulation <small>pick from list</small></div>
+          <div class="fld">Product name <small>max 50</small></div>
+          <div class="fld">Standard <small>max 50</small></div>
+          <div class="fld">Year of manufacture</div>
+          <div class="fld">Inspector's name <small>max 50</small></div>
+          <div class="fld lock">Serial number <small>locked · max 30</small></div>
+          <div class="fld">Client name <small>max 50</small></div>
+          <div class="fld">Client address <small>max 50</small></div></div></div>
+        <div class="pg"><h4>Page 2 · Visit and attachments <span style="font-weight:500;opacity:.8">(steps 2 and 3)</span></h4><div class="fl">
+          <div class="fld lock">Inspection certificate number <small>locked · max 30</small></div>
+          <div class="fld">Inspection site <small>max 20</small></div>
+          <div class="note" style="margin:6px 0 0">Step 3 starts here:</div>
+          <div class="fld">Inspection certificate (PDF)</div>
+          <div class="fld">Checklist (PDF)</div>
+          <div class="fld">Photos of the machine and its name plate</div>
+          <div class="fld" style="justify-content:center;font-weight:700">Submit</div></div></div>
+      </div>
+      <p class="note">Field names as they appear in the tool, which follows SASO's form. After submitting, SASO shows a confirmation screen to review; it isn't part of the time study.</p>
+    </div>
+
+    <div class="sub">
+      <h3>The work, element by element</h3>
+      <p>I split the job into elements and timed each one from screen recordings. Steps 1–3 are the SASO form, so they repeat for <b>every machine</b>. Steps 4–6 happen <b>once per visit</b>, so their time is shared by all the machines in that visit. That's why they're small per machine.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Element</th><th>Original method</th><th>Improved method</th><th>How often</th></tr></thead>
+        <tbody>
+          <tr><td><b>Prep</b><br>prepare the files</td><td>Open each PDF, rename every file by hand (the names arrive in each inspector's own format), cut the photos out of the checklist one by one, look for the data</td><td>Drop the whole visit into the tool: it matches the files, renames them, picks the photos and reads the data. I only review what it flags</td><td style="white-space:nowrap">Original: every machine<br><span style="color:var(--mute);font-size:13px">Improved: once per visit</span></td></tr>
+          <tr><td><b>Step 1</b><br>SASO page 1</td><td>Read each value off the certificate and type it in: dates, product, standard, year, inspector, serial, client</td><td>Paste from the tool. SASO keeps the previous machine's values, so only what changed is pasted. The serial number and certificate number always change, as they are unique</td><td style="white-space:nowrap">Every machine</td></tr>
+          <tr><td><b>Step 2</b><br>SASO page 2</td><td>Type the certificate number and work out a site name that fits 20 characters</td><td>Paste the certificate number and the inspection site, shortened if needed</td><td style="white-space:nowrap">Every machine</td></tr>
+          <tr><td><b>Step 3</b><br>SASO page 2</td><td>Find the right certificate, checklist and photos in the folder, attach them, submit</td><td>Attach the files the tool already named by machine number, submit</td><td style="white-space:nowrap">Every machine</td></tr>
+          <tr><td><b>Step 4</b><br>download</td><td>Download SASO's certificates for the visit</td><td>Same</td><td style="white-space:nowrap">Once per visit</td></tr>
+          <tr><td><b>Step 5</b><br>rename</td><td>Open each SASO certificate and rename it to its machine. There is no way to tell if SASO's certificate has a mistake</td><td>Drop them into the tool: it matches each one to its machine, checks every field against the inspection certificate and renames them (see the check below)</td><td style="white-space:nowrap">Once per visit</td></tr>
+          <tr><td><b>Step 6</b><br>email</td><td>Email the certificates to the client</td><td>Same</td><td style="white-space:nowrap">Once per visit</td></tr>
+        </tbody></table></div>
+      <p style="margin-top:14px">So for a visit with 7 machines, the work is: Prep and steps 1–2–3 for machine 1, then for machine 2, and so on up to machine 7, then steps 4–5–6 once at the end.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Standard time per machine</th><th class="n">Original</th><th class="n">Improved</th><th class="n">Saving</th></tr></thead>
+        <tbody>
+          <tr><td>Prep: prepare the files</td><td class="n">71.7 s</td><td class="n">3.1 s</td><td class="n">96%</td></tr>
+          <tr><td>Steps 1–3: SASO form</td><td class="n">53.6 s</td><td class="n">37.9 s</td><td class="n">29%</td></tr>
+          <tr><td>Steps 4–6: shared per visit</td><td class="n">10.9 s</td><td class="n">9.1 s</td><td class="n">16%</td></tr>
+          <tr class="tot"><td>Total per machine</td><td class="n">136.2 s</td><td class="n">50.1 s</td><td class="n">63%</td></tr>
+        </tbody></table></div>
+      <p class="note">Standard time = observed time × 100% rating × (1 + 15% allowance). The number of timed machines was checked for 95% confidence and ±10% accuracy. The faster form time was confirmed with a t-test: 46.6 s (11 machines) vs 32.9 s (14 machines), t = 10.7, p &lt; 0.001.</p>
+      <p><b>What the numbers showed:</b> preparing the files took 53% of the time, more than the SASO form itself. Following ECRS, I simplified that step and automated it. Then I made the form faster: in the improved method nothing is typed, every value is pasted from the tool.</p>
+    </div>
+
+    <div class="sub">
+      <h3>How the tool fills the SASO form</h3>
+      <p>The tool reads each inspection certificate and lays out every SASO field ready to copy, next to the certificate itself.</p>
+      <figure class="shot"><img src="img/saso-form-data.png" alt="The tool's SASO form data screen for a sample machine, with numbered labels" loading="lazy"><figcaption>The tool's real screen, with a made-up batch of four machines.</figcaption></figure>
+      <ol class="callouts">
+        <li><b>Where am I in the batch</b>Each machine has a button. Light green: its fields were copied, but Next wasn't pressed yet. Dark green: done. In a big visit, this is how you know which machine you stopped at.</li>
+        <li><b>Red: locked and new date</b>The date changed from the previous machine. SASO keeps the last date you typed, and dates can't be changed after submitting, so the tool shouts.</li>
+        <li><b>Yellow: don't trust autofill</b>SASO's form remembers the previous machine. Most fields in a visit are the same, so you only copy what's different. Yellow marks the fields that differ from the previous machine.</li>
+        <li><b>Copy</b>The certificate number and serial number are unique to every machine, so they're always copied: at least 2 copies per machine. Two copies turn the machine light green.</li>
+        <li><b>Shortened automatically, and smartly</b>SASO's inspection site field only takes 20 characters. Instead of cutting the text at 20, the tool shortens it so it still makes sense, and shows the original next to it.</li>
+        <li><b>The certificate itself</b>Shown next to the fields, so every value can be checked against the source before pasting.</li>
+        <li><b>Next</b>After pasting into SASO and submitting, Next marks the machine done (dark green) and opens the next one.</li>
+      </ol>
+      <p style="margin-top:14px">In the original method, typing the form for the first machine of a visit took 98 s. Pasting from the tool, it took 52 s, and the following machines need only a few pastes each.</p>
+    </div>
+
+    <div class="sub">
+      <h3>Checking SASO's certificates after submitting</h3>
+      <p>After a visit is registered, I drop SASO's certificates into the tool. It matches each one to its machine by certificate number and serial number, compares every field, and renames the files for the client. Most mistakes are caught here, before anything reaches the client. Mistakes in the inspectors' own files, like a checklist that doesn't match its certificate, are flagged earlier during preparation and corrected with the inspector.</p>
+      <figure class="shot"><img src="img/saso-check.png" alt="The tool's certificate check: two machines OK, one wrong serial number, one duplicate registration" loading="lazy"><figcaption>The tool's real check, with made-up SASO certificates.</figcaption></figure>
+      <ol class="callouts">
+        <li><b>OK</b>SASO's certificate matches the inspection certificate field by field.</li>
+        <li><b>Wrong serial</b>The certificate number was entered in SASO's serial number field. This registration has to be cancelled and redone.</li>
+        <li><b>Duplicate</b>The same machine was registered twice. One of them has to be cancelled.</li>
+      </ol>
+    </div>
+
+    <div class="sub">
+      <h3>Try the tool</h3>
+      <p>This is the real tool running in your browser, loaded with the same made-up visit. It has five sections: <b>1</b> add the inspector's PDFs, <b>2</b> check how certificates, checklists and photos were matched, <b>3</b> the SASO form data, <b>4</b> download everything renamed and sorted per machine, <b>5</b> check SASO's certificates. Click the machines, copy fields and scroll through.</p>
+      <div class="live"><iframe src="demo.html" title="SASO batch preparation tool, live demo with sample data" loading="lazy"></iframe></div>
+      <p class="note" style="margin-top:8px">Made-up data only (Test Client, sample machines); no client files are included. The code was written with AI assistance; the idea, the rules, the testing and every measurement are mine.</p>
+    </div>
+    <p class="take"><b>Main takeaway:</b> measure before you fix. I expected the SASO form to be the slow part, but the numbers showed that preparing the files took more than half the time, so that's where the change went.</p>
+  </div>
+</section>
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <div><h3>Email</h3><a href="mailto:Badralahmdi0@gmail.com">Badralahmdi0@gmail.com</a></div>
+    <div><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/badr-alahmadi-bb7219400/" target="_blank" rel="noopener">badr-alahmadi</a></div>
+    <div><h3>CV</h3><a href="Badr_Al-Ahmadi_CV.pdf" download>Download PDF</a></div>
+    <div><h3>Location</h3>Jeddah, Saudi Arabia</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

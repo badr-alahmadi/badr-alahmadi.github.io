@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senior project: recycling date palm residues · Badr Al-Ahmadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band" style="padding-block:16px;border-bottom:1px solid var(--line);display:block"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center">
+  <a class="back" href="index.html#projects">← All projects</a>
+  <nav class="nav"><a href="index.html">Badr Al-Ahmadi</a><a href="#contact">Contact</a></nav></div></header>
+<section class="band proj" id="senior">
+  <div class="wrap">
+    <div class="ph"><div><div class="tag">Senior project (IE499) · team · 2026</div><h2>Paper from date palm residues: making the process leaner</h2></div></div>
+    <dl class="sum" style="margin-top:0"><dt>Problem</dt><dd>Palm fronds in Saudi Arabia are mostly burned or thrown away, and our lab process for turning them into paper needed two pressure cookers and three hours of cooking.</dd>
+    <dt>What we did</dt><dd>Mapped 13 barriers with ISM and DEMATEL to find the root causes, then tested a single-batch method against the original.</dd>
+    <dt>Result</dt><dd>Two root causes found (raw material and pre-treatment). Cooking time halved, one pressure cooker instead of two, 28.6% less water.</dd></dl>
+    
+    <p id="senior-full" style="margin-top:22px"><b>Abstract.</b> Saudi Arabia produces large amounts of palm fronds that are mostly burned or thrown away. We turned them into paper in the lab, then used industrial engineering to find what holds the process back and to make it leaner: we mapped the barriers with ISM and DEMATEL, and tested two production methods against each other.</p>
+
+    <h3 style="margin-top:26px">The 13 barriers, and which ones drive the others</h3>
+    <p style="margin-top:8px">Most of our time went into this part. We listed 13 technical and operational barriers that came up while making paper in the lab, then used two methods to find which ones cause the others. Fix those, and the rest get easier.</p>
+    <div class="bars13" id="b13"></div>
+
+    <div class="cols2" style="margin-top:26px">
+      <div><h4>ISM: putting the barriers in order</h4>
+        <ol class="flow">
+          <li><b>Pairwise relations (SSIM).</b> For every pair of barriers, we decided which one leads to the other, using V (i leads to j), A (j leads to i), X (both ways) or O (no relation).</li>
+          <li><b>Reachability matrix.</b> Turned those symbols into a 1/0 matrix, then applied transitivity: if B6 leads to B7 and B7 leads to B1, then B6 also leads to B1.</li>
+          <li><b>Level partitioning.</b> Split the matrix into levels, removing the top level each round. It took nine iterations, giving nine levels.</li>
+          <li><b>Driving vs dependence (MICMAC).</b> Plotted each barrier's driving power against its dependence power to sort them into drivers and dependents.</li>
+          <li><b>Digraph.</b> Drew the final model: drivers at the bottom, symptoms at the top.</li>
+        </ol></div>
+      <div><h4>The ISM model we got</h4><div class="ladder" id="ism"></div>
+        <p class="note" style="margin-top:6px">Each level drives the one above it. B6, B7, B1, B2, B3 and B4 came out as drivers; the rest are dependent.</p></div>
+    </div>
+
+    <div class="cols2" style="margin-top:22px">
+      <div><h4>DEMATEL: how strong each effect is</h4>
+        <ol class="flow">
+          <li>Scored how strongly each barrier affects every other one (the direct relation matrix).</li>
+          <li>Normalized it and calculated the total relation matrix, which adds the indirect effects.</li>
+          <li>For each barrier: D = how much it affects others, R = how much it is affected.</li>
+          <li>D − R above 0 means a <b>cause</b>; below 0 means an <b>effect</b>.</li>
+        </ol></div>
+      <div><h4>Both methods agree</h4><p style="font-size:15.5px">DEMATEL gave the same picture as ISM: heterogeneous raw material (B6) and imprecise pre-treatment (B7) are the most influential barriers, while low lignin removal (B5), loss of fibre flexibility (B9) and bleaching difficulties (B10) are mostly effects.</p></div>
+    </div>
+
+    <h3 style="margin-top:30px">Two methods, tested in the lab</h3>
+    <div class="cols2" style="margin-top:12px">
+      <div><h4>Original method</h4><ul><li>Two pressure cookers.</li><li>60 g palm wood + 7 g NaOH + 2 L water, cooked 2 h.</li><li>40 g palm leaves + 5 g NaOH + 1.5 L water, cooked 1 h.</li><li>Then grinding, sheets formed by hand (about 3 min each), 4 h air drying.</li></ul></div>
+      <div><h4>Improved method</h4><ul><li>One pressure cooker.</li><li>60 g wood + 40 g leaves + 20 g NaOH + 2.5 L water, cooked 1.5 h.</li><li>Ground 20 min, same sheet forming and drying.</li><li>Same paper flexibility and quality.</li></ul></div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Measure</th><th class="n">Original</th><th class="n">Improved</th><th class="n">Change</th></tr></thead>
+      <tbody>
+        <tr><td>Cooking time</td><td class="n">3 h (2 h + 1 h)</td><td class="n">1.5 h</td><td class="n">−50%</td></tr>
+        <tr><td>Pressure cookers</td><td class="n">2</td><td class="n">1</td><td class="n">−50%</td></tr>
+        <tr><td>Water</td><td class="n">3.5 L</td><td class="n">2.5 L</td><td class="n">−28.6%</td></tr>
+        <tr><td>NaOH</td><td class="n">12 g</td><td class="n">20 g</td><td class="n">+67%</td></tr>
+        <tr><td>Paper flexibility</td><td class="n">baseline</td><td class="n">same</td><td class="n">kept</td></tr>
+      </tbody></table></div>
+    <p class="take"><b>Main takeaway:</b> heterogeneous raw material (B6) and imprecise pre-treatment (B7) sit at the bottom of the ISM model and are the strongest causes in DEMATEL, so they drive most of the other problems, and fixing them first makes every later step easier. The single-batch method costs more chemical, but it halves cooking time and equipment and saves water.</p>
+  </div>
+</section>
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <div><h3>Email</h3><a href="mailto:Badralahmdi0@gmail.com">Badralahmdi0@gmail.com</a></div>
+    <div><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/badr-alahmadi-bb7219400/" target="_blank" rel="noopener">badr-alahmadi</a></div>
+    <div><h3>CV</h3><a href="Badr_Al-Ahmadi_CV.pdf" download>Download PDF</a></div>
+    <div><h3>Location</h3>Jeddah, Saudi Arabia</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
